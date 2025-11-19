@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3-Card Product Gallery</title>
+
+<style>
+/* ---------- Base Styles ---------- */
+:root {
+  --bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --text: #222;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --bg: #1f1f1f;
+  --card-bg: #2a2a2a;
+  --text: #f0f0f0;
+  --shadow: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  padding: 40px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ---------- Theme Toggle Button ---------- */
+.toggle-btn {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--shadow);
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 30px;
+  transition: 0.3s;
+}
+.toggle-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- Gallery Layout ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* ---------- Product Card ---------- */
+.card {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px var(--shadow);
+  overflow: hidden;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeIn 0.7s forwards;
+}
+
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.4s; }
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+}
+
+.card p {
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" id="themeToggle">Switch Theme</button>
+
+<div class="gallery">
+  <div class="card">
+    <img src="https://via.placeholder.com/400x250" alt="Product 1">
+    <h3>Product One</h3>
+    <p>Sleek and modern design for everyday use.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/400x250" alt="Product 2">
+    <h3>Product Two</h3>
+    <p>High performance and durable build quality.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/400x250" alt="Product 3">
+    <h3>Product Three</h3>
+    <p>Compact, powerful, and user-friendly.</p>
+  </div>
+</div>
+
+<script>
+/* ---------- Theme Toggle Logic ---------- */
+const toggleBtn = document.getElementById("themeToggle");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  toggleBtn.textContent = 
+    document.body.classList.contains("dark")
+      ? "Switch to Light Theme"
+      : "Switch to Dark Theme";
+});
+</script>
+
+</body>
+</html>
